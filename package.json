@@ -1,0 +1,43 @@
+{
+  "name": "hono-starter-pack",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun run --watch src/server.ts",
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:push": "drizzle-kit push",
+    "db:studio": "drizzle-kit studio",
+    "db:drop": "drizzle-kit drop",
+    "auth:generate": "npx @better-auth/cli generate --config src/lib/auth.ts --output src/db/schema/auth.ts",
+    "auth:migrate": "npx @better-auth/cli migrate"
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.14.0",
+    "@hono/zod-openapi": "^0.19.0",
+    "@scalar/hono-api-reference": "^0.6.0",
+    "better-auth": "^1.6.0",
+    "drizzle-orm": "^0.41.0",
+    "hono": "^4.7.0",
+    "jose": "^6.0.0",
+    "pino": "^10.0.0",
+    "pino-http": "^10.0.0",
+    "postgres": "^3.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "drizzle-kit": "^0.31.0",
+    "oxlint": "^0.16.0",
+    "pino-pretty": "^13.0.0",
+    "vitest": "^3.0.0"
+  }
+}

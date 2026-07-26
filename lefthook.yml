@@ -1,0 +1,26 @@
+pre-commit:
+  parallel: true
+  commands:
+    lint:
+      glob: "*.{ts,tsx}"
+      run: npx oxlint --fix {staged_files}
+      stage_fixed: true
+    typecheck:
+      run: npx tsc --noEmit
+      skip:
+        - merge
+        - rebase
+    format:
+      glob: "*.{ts,tsx,json,md,yml,yaml}"
+      run: npx oxlint --fix {staged_files}
+      stage_fixed: true
+
+pre-push:
+  parallel: true
+  commands:
+    test:
+      run: bun run test
+    lint_all:
+      run: bun run lint
+    typecheck_all:
+      run: bun run typecheck
